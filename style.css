@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap');
+
+:root {
+  --bg: #080e24;
+  --panel: rgba(18, 27, 59, .82);
+  --text: #f5f6ff;
+  --muted: #a4abc3;
+  --orange: #ff7135;
+  --cyan: #20c6d8;
+  --line: rgba(127, 148, 218, .2);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--text); font-family: Inter, sans-serif; line-height: 1.7;
+  background: radial-gradient(ellipse at 4% 35%, rgba(255, 100, 50, .12), transparent 28%),
+              radial-gradient(ellipse at 95% 80%, rgba(0, 180, 220, .12), transparent 30%), var(--bg);
+}
+.site-header, main, footer { width: min(1100px, 88%); margin: auto; }
+.site-header { min-height: 88px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: 1px; }
+.brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--orange); box-shadow: 0 0 28px #ff713566; }
+nav { display: flex; gap: 28px; }
+nav a { color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
+nav a:hover, nav a.active { color: #ffb15d; }
+.menu-toggle { display: none; background: none; color: white; border: 0; font-size: 1.6rem; }
+.hero { padding: 55px 0 85px; }
+.eyebrow, .category { color: var(--cyan); font: 700 .78rem 'Fira Code', monospace; letter-spacing: 2px; }
+.eyebrow { margin-bottom: 16px; }
+.eyebrow span, .section-title span, .hero h2 i { color: var(--orange); }
+h1 { font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.05; letter-spacing: -3px; margin: 0 0 22px; }
+h1 span { color: var(--orange); }
+.hero h2 { font-size: clamp(1.2rem, 3vw, 1.7rem); margin: 0 0 14px; }
+.intro { max-width: 680px; color: var(--muted); font-size: 1.05rem; }
+strong { color: #e8ebf8; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 28px 0 20px; }
+.button { display: inline-flex; justify-content: center; align-items: center; padding: 12px 22px; border-radius: 12px; text-decoration: none; font-weight: 700; border: 1px solid var(--line); transition: transform .2s, filter .2s; }
+.button:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.primary { color: #151323; background: linear-gradient(110deg, #ff7135, #ffb547); box-shadow: 0 8px 30px #ff713533; border: 0; }
+.secondary { color: var(--text); background: rgba(255,255,255,.045); }
+.tags, .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.tags span { color: #ffb15d; border: 1px solid #ff9a493d; background: #ff9a4912; border-radius: 30px; padding: 5px 12px; font: 700 .7rem 'Fira Code', monospace; letter-spacing: 1px; }
+.tags span + span { color: var(--cyan); border-color: #20c6d83d; background: #20c6d812; }
+.terminal { margin-top: 42px; overflow: hidden; border: 1px solid #35416c; border-radius: 18px; background: #070b1b; box-shadow: 0 22px 60px #0005; }
+.terminal-top, .terminal-bottom { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; color: #6f789c; font: .72rem 'Fira Code', monospace; background: #121c40; }
+.lights { color: #ff665e; letter-spacing: 4px; }
+.terminal-body { padding: 22px 28px; font: .9rem 'Fira Code', monospace; color: #c4c9dd; }
+.terminal-body p b { color: #45d48a; }
+.terminal-body h3 { color: #ffb547; font: 700 1.3rem Inter, sans-serif; margin: 8px 0 22px; }
+.terminal-body ul { list-style: none; padding-left: 24px; }
+.terminal-body li::before { content: '› '; color: var(--orange); }
+.cursor { display: inline-block; width: 9px; height: 17px; background: #45d48a; vertical-align: middle; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.terminal-bottom { color: var(--cyan); background: #081526; border-top: 1px solid var(--line); letter-spacing: 1px; }
+.section { padding: 35px 0 45px; scroll-margin-top: 25px; }
+.section-title { font-size: clamp(2rem, 4vw, 2.7rem); letter-spacing: -1px; margin: 0 0 24px; }
+.panel { padding: 28px 30px; border: 1px solid var(--line); border-left: 3px solid var(--orange); border-radius: 16px; background: linear-gradient(120deg, var(--panel), rgba(15, 22, 49, .8)); box-shadow: 0 18px 40px #0002; }
+.panel p { color: var(--muted); margin: 8px 0 0; }
+.panel h3, .training h3 { margin: 4px 0 8px; font-size: 1.45rem; }
+.category { font-size: .7rem; margin: 0 0 8px !important; }
+.chips { margin-top: 18px; }
+.chips span { padding: 6px 14px; border-radius: 9px; color: #f3c49e; background: #ff85401b; border: 1px solid #ff854044; font-size: .83rem; font-weight: 600; }
+.chips span:nth-child(3n+2) { color: #a9e5ec; background: #20c6d81a; border-color: #20c6d844; }
+.chips span:nth-child(3n) { color: #d6d3ff; background: #8b7cff1a; border-color: #8b7cff44; }
+.skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.year-badge, .progress-badge { display: inline-block; margin-top: 12px; padding: 4px 13px; border-radius: 30px; color: #161323; background: linear-gradient(90deg, #ff7135, #ffbd50); font-size: .78rem; font-weight: 800; }
+.training { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+.progress-badge { color: #052313; background: #45d48a; margin-top: 24px; }
+.contact-section { padding-bottom: 65px; }
+footer { display: flex; justify-content: space-between; gap: 15px; padding: 22px 0 35px; border-top: 1px solid var(--line); color: #727d9e; font-size: .78rem; }
+footer span:last-child { color: var(--cyan); font-family: 'Fira Code', monospace; letter-spacing: 1px; }
+@media (max-width: 700px) {
+  .site-header { min-height: 72px; position: relative; }
+  .menu-toggle { display: block; }
+  nav { display: none; position: absolute; z-index: 5; top: 65px; right: 0; left: 0; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: #111a37; flex-direction: column; gap: 12px; }
+  nav.open { display: flex; }
+  .hero { padding-top: 35px; }
+  h1 { letter-spacing: -2px; }
+  .skill-grid { grid-template-columns: 1fr; }
+  .panel { padding: 22px; }
+  .terminal-body { padding: 18px; font-size: .78rem; }
+  footer { flex-direction: column; }
+}
